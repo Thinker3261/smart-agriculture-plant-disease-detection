@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection | Smart Agriculture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Smart Agriculture</div>
+        <span>Plant Disease Detection</span>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="tag">IMAGE PROCESSING + MACHINE LEARNING</p>
+            <h1>Plant Leaf Disease Detection</h1>
+            <p>Upload a clear leaf image to check the model's predicted plant disease class.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Upload Leaf Image</h2>
+            <form method="POST" enctype="multipart/form-data">
+                <label for="leaf_image">Choose a leaf image (JPG, JPEG or PNG)</label>
+                <input type="file" id="leaf_image" name="leaf_image" accept=".jpg,.jpeg,.png" required>
+                <button type="submit">Analyse Image</button>
+            </form>
+            <p class="small">Maximum file size: 5 MB. A trained model is required for prediction.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="message">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </section>
+
+        {% if result %}
+        <section class="panel result">
+            <h2>Prediction Result</h2>
+            <img class="preview" src="{{ image_url }}" alt="Uploaded leaf image">
+            <div class="result-box">
+                <p class="label">Predicted Class</p>
+                <h3>{{ result.disease }}</h3>
+                <p>Model confidence: <strong>{{ result.confidence }}%</strong></p>
+            </div>
+            <h3>Basic Image Colour Observation</h3>
+            <div class="stats">
+                <div><strong>{{ observation.green_area }}%</strong><span>Green area</span></div>
+                <div><strong>{{ observation.yellow_area }}%</strong><span>Yellow area</span></div>
+                <div><strong>{{ observation.brown_area }}%</strong><span>Brown area</span></div>
+            </div>
+            <p class="disclaimer">This result is an educational prediction, not a confirmed diagnosis. Please verify it with a qualified agriculture expert before taking action.</p>
+        </section>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>Student Project | Smart Agriculture</p>
+    </footer>
+</body>
+</html>
